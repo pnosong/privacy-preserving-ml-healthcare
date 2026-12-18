@@ -1,0 +1,1361 @@
+experiments:
+- id: exp_001_logreg
+  name: "Logistic Regression \u2014 All Anonymisation Levels"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: readmission_30d
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: exp_002_random_forest
+  name: "Random Forest \u2014 All Anonymisation Levels"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: readmission_30d
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: exp_003_xgboost
+  name: "XGBoost \u2014 All Anonymisation Levels"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: readmission_30d
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: exp_004_mlp
+  name: "MLP \u2014 All Anonymisation Levels"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: readmission_30d
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: exp_005_tabnet
+  name: "TabNet \u2014 All Anonymisation Levels"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: tabnet
+  target: readmission_30d
+  test_size: 0.2
+  random_state: 42
+  enabled: false
+disease_experiments:
+- id: dx_sepsis_logreg
+  name: "Sepsis \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_sepsis
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_sepsis_rf
+  name: "Sepsis \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_sepsis
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_sepsis_xgb
+  name: "Sepsis \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_sepsis
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_sepsis_mlp
+  name: "Sepsis \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_sepsis
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_heart_failure_logreg
+  name: "Heart Failure \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_heart_failure
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_heart_failure_rf
+  name: "Heart Failure \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_heart_failure
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_heart_failure_xgb
+  name: "Heart Failure \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_heart_failure
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_heart_failure_mlp
+  name: "Heart Failure \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_heart_failure
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_diabetes_logreg
+  name: "Type-2 Diabetes \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_diabetes
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_diabetes_rf
+  name: "Type-2 Diabetes \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_diabetes
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_diabetes_xgb
+  name: "Type-2 Diabetes \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_diabetes
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_diabetes_mlp
+  name: "Type-2 Diabetes \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_diabetes
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_pneumonia_logreg
+  name: "Pneumonia \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_pneumonia
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_pneumonia_rf
+  name: "Pneumonia \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_pneumonia
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_pneumonia_xgb
+  name: "Pneumonia \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_pneumonia
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_pneumonia_mlp
+  name: "Pneumonia \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_pneumonia
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_aki_logreg
+  name: "Acute Kidney Injury \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_aki
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_aki_rf
+  name: "Acute Kidney Injury \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_aki
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_aki_xgb
+  name: "Acute Kidney Injury \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_aki
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: dx_aki_mlp
+  name: "Acute Kidney Injury \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_aki
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+operational_experiments:
+- id: op_nonhome_discharge_logreg
+  name: "Non-Home Discharge \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_nonhome_discharge
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_nonhome_discharge_rf
+  name: "Non-Home Discharge \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_nonhome_discharge
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_nonhome_discharge_xgb
+  name: "Non-Home Discharge \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_nonhome_discharge
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_nonhome_discharge_mlp
+  name: "Non-Home Discharge \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_nonhome_discharge
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_emergency_admission_logreg
+  name: "Emergency Admission \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_emergency_admission
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_emergency_admission_rf
+  name: "Emergency Admission \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_emergency_admission
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_emergency_admission_xgb
+  name: "Emergency Admission \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_emergency_admission
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_emergency_admission_mlp
+  name: "Emergency Admission \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_emergency_admission
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_prolonged_stay_logreg
+  name: "Prolonged Stay (>3d) \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_prolonged_stay
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_prolonged_stay_rf
+  name: "Prolonged Stay (>3d) \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_prolonged_stay
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_prolonged_stay_xgb
+  name: "Prolonged Stay (>3d) \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_prolonged_stay
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_prolonged_stay_mlp
+  name: "Prolonged Stay (>3d) \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_prolonged_stay
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_hospice_or_death_logreg
+  name: "Hospice or Death \u2014 logistic_regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_hospice_or_death
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_hospice_or_death_rf
+  name: "Hospice or Death \u2014 random_forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_hospice_or_death
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_hospice_or_death_xgb
+  name: "Hospice or Death \u2014 xgboost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_hospice_or_death
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: op_hospice_or_death_mlp
+  name: "Hospice or Death \u2014 mlp"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_hospice_or_death
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_mortality_logreg
+  name: "Mortality \u2014 Logistic Regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_mortality
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_mortality_rf
+  name: "Mortality \u2014 Random Forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_mortality
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_mortality_xgb
+  name: "Mortality \u2014 XGBoost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_mortality
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_mortality_mlp
+  name: "Mortality \u2014 MLP"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_mortality
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_los7d_logreg
+  name: "LOS>7d \u2014 Logistic Regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_los_7d
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_los7d_rf
+  name: "LOS>7d \u2014 Random Forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_los_7d
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_los7d_xgb
+  name: "LOS>7d \u2014 XGBoost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_los_7d
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_los7d_mlp
+  name: "LOS>7d \u2014 MLP"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_los_7d
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_icu_logreg
+  name: "ICU Transfer \u2014 Logistic Regression"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: logistic_regression
+  target: label_icu_transfer
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_icu_rf
+  name: "ICU Transfer \u2014 Random Forest"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: random_forest
+  target: label_icu_transfer
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_icu_xgb
+  name: "ICU Transfer \u2014 XGBoost"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: xgboost
+  target: label_icu_transfer
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true
+- id: mt_icu_mlp
+  name: "ICU Transfer \u2014 MLP"
+  dataset: mimic
+  identifier_schema: mimic-full
+  preprocessing:
+    imputation: knn
+    outlier_handling: true
+    outlier_percentiles:
+    - 1
+    - 99
+  anonymisation_levels:
+  - none
+  - pseudonym_only
+  - k_anonymity
+  - l_diversity
+  - t_closeness
+  - differential_privacy
+  model: mlp
+  target: label_icu_transfer
+  k: 15
+  l: 2
+  t: 0.15
+  epsilon: 5.0
+  test_size: 0.2
+  random_state: 42
+  enabled: true

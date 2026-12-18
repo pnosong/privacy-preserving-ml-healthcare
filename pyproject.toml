@@ -1,0 +1,23 @@
+[project]
+name = "ppml-serving"
+version = "0.1.0"
+description = "Privacy-preserving ML model serving API for MIMIC-IV clinical predictions"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "httpx>=0.24",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

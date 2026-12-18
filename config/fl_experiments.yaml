@@ -1,0 +1,464 @@
+# Federated Learning experiment configuration (SEPARATE from centralised experiments.yaml).
+# FL is a parallel training protocol: same anonymisation levels, but data is split
+# into N partitions and trained via FedAvg (MLP only). Results -> results/fl_results.db
+# Run with: python3 experiments/run_federated.py
+#
+# 13 targets x 3 levels = 39 experiments.
+#   fl_none   : federated, NO anonymisation        (vs centralised 'none')
+#   fl_tclose : federated + local t-closeness      (vs centralised 't_closeness')
+#   fl_dp     : federated + local t-closeness + DP-FedAvg gradient noise (vs centralised 'differential_privacy')
+
+fl_settings:
+  num_clients: 3          # N IID partitions (simulation param, not a hospital-count claim)
+  num_rounds: 10          # FedAvg communication rounds
+  local_epochs: 5         # local MLP epochs per round per client
+  fraction_fit: 1.0
+  dp_max_grad_norm: 1.0   # Opacus per-sample gradient clipping bound (fl_dp)
+  dp_target_epsilon: 5.0  # DP-FedAvg privacy budget target (matches centralised epsilon=5)
+  test_size: 0.2
+  random_state: 42
+
+fl_experiments:
+
+  # --- Mortality ---
+  - id: "fl_mortality_none"
+    name: "Mortality — FL no-anon"
+    model: "mlp"
+    target: "label_mortality"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_mortality_tclose"
+    name: "Mortality — FL t-closeness"
+    model: "mlp"
+    target: "label_mortality"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_mortality_dp"
+    name: "Mortality — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_mortality"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Hospice/Death ---
+  - id: "fl_hospice_death_none"
+    name: "Hospice/Death — FL no-anon"
+    model: "mlp"
+    target: "label_hospice_or_death"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_hospice_death_tclose"
+    name: "Hospice/Death — FL t-closeness"
+    model: "mlp"
+    target: "label_hospice_or_death"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_hospice_death_dp"
+    name: "Hospice/Death — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_hospice_or_death"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- ICU Transfer ---
+  - id: "fl_icu_none"
+    name: "ICU Transfer — FL no-anon"
+    model: "mlp"
+    target: "label_icu_transfer"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_icu_tclose"
+    name: "ICU Transfer — FL t-closeness"
+    model: "mlp"
+    target: "label_icu_transfer"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_icu_dp"
+    name: "ICU Transfer — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_icu_transfer"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- LOS>7d ---
+  - id: "fl_los7d_none"
+    name: "LOS>7d — FL no-anon"
+    model: "mlp"
+    target: "label_los_7d"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_los7d_tclose"
+    name: "LOS>7d — FL t-closeness"
+    model: "mlp"
+    target: "label_los_7d"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_los7d_dp"
+    name: "LOS>7d — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_los_7d"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Readmission ---
+  - id: "fl_readmission_none"
+    name: "Readmission — FL no-anon"
+    model: "mlp"
+    target: "readmission_30d"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_readmission_tclose"
+    name: "Readmission — FL t-closeness"
+    model: "mlp"
+    target: "readmission_30d"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_readmission_dp"
+    name: "Readmission — FL DP-FedAvg"
+    model: "mlp"
+    target: "readmission_30d"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Non-Home Discharge ---
+  - id: "fl_nonhome_none"
+    name: "Non-Home Discharge — FL no-anon"
+    model: "mlp"
+    target: "label_nonhome_discharge"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_nonhome_tclose"
+    name: "Non-Home Discharge — FL t-closeness"
+    model: "mlp"
+    target: "label_nonhome_discharge"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_nonhome_dp"
+    name: "Non-Home Discharge — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_nonhome_discharge"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Prolonged Stay ---
+  - id: "fl_prolonged_none"
+    name: "Prolonged Stay — FL no-anon"
+    model: "mlp"
+    target: "label_prolonged_stay"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_prolonged_tclose"
+    name: "Prolonged Stay — FL t-closeness"
+    model: "mlp"
+    target: "label_prolonged_stay"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_prolonged_dp"
+    name: "Prolonged Stay — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_prolonged_stay"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Emergency Adm. ---
+  - id: "fl_emergency_none"
+    name: "Emergency Adm. — FL no-anon"
+    model: "mlp"
+    target: "label_emergency_admission"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_emergency_tclose"
+    name: "Emergency Adm. — FL t-closeness"
+    model: "mlp"
+    target: "label_emergency_admission"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_emergency_dp"
+    name: "Emergency Adm. — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_emergency_admission"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Pneumonia ---
+  - id: "fl_pneumonia_none"
+    name: "Pneumonia — FL no-anon"
+    model: "mlp"
+    target: "label_pneumonia"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_pneumonia_tclose"
+    name: "Pneumonia — FL t-closeness"
+    model: "mlp"
+    target: "label_pneumonia"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_pneumonia_dp"
+    name: "Pneumonia — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_pneumonia"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Sepsis ---
+  - id: "fl_sepsis_none"
+    name: "Sepsis — FL no-anon"
+    model: "mlp"
+    target: "label_sepsis"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_sepsis_tclose"
+    name: "Sepsis — FL t-closeness"
+    model: "mlp"
+    target: "label_sepsis"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_sepsis_dp"
+    name: "Sepsis — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_sepsis"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Heart Failure ---
+  - id: "fl_hf_none"
+    name: "Heart Failure — FL no-anon"
+    model: "mlp"
+    target: "label_heart_failure"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_hf_tclose"
+    name: "Heart Failure — FL t-closeness"
+    model: "mlp"
+    target: "label_heart_failure"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_hf_dp"
+    name: "Heart Failure — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_heart_failure"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- AKI ---
+  - id: "fl_aki_none"
+    name: "AKI — FL no-anon"
+    model: "mlp"
+    target: "label_aki"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_aki_tclose"
+    name: "AKI — FL t-closeness"
+    model: "mlp"
+    target: "label_aki"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_aki_dp"
+    name: "AKI — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_aki"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  # --- Diabetes ---
+  - id: "fl_diabetes_none"
+    name: "Diabetes — FL no-anon"
+    model: "mlp"
+    target: "label_diabetes"
+    anonymisation_level: "fl_none"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_diabetes_tclose"
+    name: "Diabetes — FL t-closeness"
+    model: "mlp"
+    target: "label_diabetes"
+    anonymisation_level: "fl_tclose"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+
+  - id: "fl_diabetes_dp"
+    name: "Diabetes — FL DP-FedAvg"
+    model: "mlp"
+    target: "label_diabetes"
+    anonymisation_level: "fl_dp"
+    anon_k: 15
+    anon_l: 2
+    anon_t: 0.15
+    anon_epsilon: 5.0
+    enabled: true
+

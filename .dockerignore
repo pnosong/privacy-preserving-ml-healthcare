@@ -1,0 +1,29 @@
+# Thesis-specific (not needed in serving image)
+.venv/
+venv/
+notebooks/
+results/
+report/
+experiments/
+config/
+docs/
+.git/
+.github/
+
+# Data (MIMIC-IV is credentialed — never include)
+*.csv
+*.csv.gz
+
+# Python cruft
+__pycache__/
+*.pyc
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Misc
+*.log
+_archive/
+**/_archive/
+.ipynb_checkpoints/

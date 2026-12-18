@@ -1,0 +1,94 @@
+# Identifier classification schemas
+# Define what columns are: direct_id, quasi_id, regular, or target
+
+schemas:
+  mimic-full:
+    description: "Standard MIMIC schema - includes quasi-identifiers (age, gender, year)"
+    direct_identifiers:
+      - subject_id
+    quasi_identifiers:
+      - gender
+      - anchor_age_bin
+      - anchor_year
+    regular_features:  # Lab values and other attributes (35 total)
+      - Alanine Aminotransferase (ALT)
+      - Albumin
+      - Alkaline Phosphatase
+      - Anion Gap
+      - Asparate Aminotransferase (AST)
+      - Basophils
+      - Bicarbonate
+      - Bilirubin, Total
+      - Calcium, Total
+      - Chloride
+      - Creatinine
+      - Eosinophils
+      - Glucose
+      - Hematocrit
+      - Hemoglobin
+      - INR(PT)
+      - Lymphocytes
+      - MCH
+      - MCHC
+      - MCV
+      - Magnesium
+      - Monocytes
+      - Neutrophils
+      - PT
+      - PTT
+      - Phosphate
+      - Platelet Count
+      - Potassium
+      - RDW
+      - Red Blood Cells
+      - Sodium
+      - Specific Gravity
+      - Urea Nitrogen
+      - White Blood Cells
+      - pH
+    target:
+      - readmission_30d
+
+  mimic-without-quasiid:
+    description: "MIMIC without quasi-identifiers - test if model needs age/gender/year for prediction"
+    direct_identifiers:
+      - subject_id
+    quasi_identifiers: []  # EMPTY - no quasi-ids!
+    regular_features:  # Same 35 lab values
+      - Alanine Aminotransferase (ALT)
+      - Albumin
+      - Alkaline Phosphatase
+      - Anion Gap
+      - Asparate Aminotransferase (AST)
+      - Basophils
+      - Bicarbonate
+      - Bilirubin, Total
+      - Calcium, Total
+      - Chloride
+      - Creatinine
+      - Eosinophils
+      - Glucose
+      - Hematocrit
+      - Hemoglobin
+      - INR(PT)
+      - Lymphocytes
+      - MCH
+      - MCHC
+      - MCV
+      - Magnesium
+      - Monocytes
+      - Neutrophils
+      - PT
+      - PTT
+      - Phosphate
+      - Platelet Count
+      - Potassium
+      - RDW
+      - Red Blood Cells
+      - Sodium
+      - Specific Gravity
+      - Urea Nitrogen
+      - White Blood Cells
+      - pH
+    target:
+      - readmission_30d

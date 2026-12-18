@@ -1,0 +1,25 @@
+app = "ppml-serving"
+primary_region = "fra"
+
+[build]
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.checks]
+    [http_service.checks.health]
+      interval = "30s"
+      timeout = "5s"
+      grace_period = "15s"
+      method = "GET"
+      path = "/healthz"
+
+[env]
+  SERVING_LOG_LEVEL = "INFO"
+  SERVING_LOG_FORMAT = "json"
+  SERVING_ENVIRONMENT = "production"
+  SERVING_ARTIFACTS_DIR = "artifacts"

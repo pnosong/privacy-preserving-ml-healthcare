@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVING_LOG_LEVEL=INFO
+      - SERVING_LOG_FORMAT=text
+      - SERVING_ENVIRONMENT=development
+      - SERVING_ARTIFACTS_DIR=artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

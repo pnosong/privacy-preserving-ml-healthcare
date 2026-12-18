@@ -1,0 +1,29 @@
+# Pinned to the versions actually used for the thesis experiments.
+# NOTE: opacus 1.4.0 is pinned deliberately — opacus >= 1.5 requires torch >= 2.4
+# (it references nn.RMSNorm), which is incompatible with the torch 2.2.2 used here.
+# Do not bump torch/opacus without re-testing the federated DP-FedAvg path.
+
+# ── Core ML ──────────────────────────────────────────────────────────────
+scikit-learn==1.9.0
+numpy==1.26.4
+pandas==3.0.3
+xgboost==3.2.0
+scipy==1.17.1
+
+# ── Deep learning ────────────────────────────────────────────────────────
+torch==2.2.2
+pytorch-tabnet>=4.0
+
+# ── Federated learning + differential privacy ────────────────────────────
+flwr==1.23.0
+opacus==1.4.0
+opt-einsum==3.4.0
+
+# ── Config ───────────────────────────────────────────────────────────────
+pyyaml==6.0.3
+
+# ── Notebook & visualisation ─────────────────────────────────────────────
+matplotlib==3.11.0
+ipykernel>=6.0
+jupyter==1.1.1
+nbconvert==7.17.1
