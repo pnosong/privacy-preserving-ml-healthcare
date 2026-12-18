@@ -1,6 +1,5 @@
 """Tests for POST /predict."""
 
-import pytest
 
 
 def test_predict_valid_request(client, sample_request):

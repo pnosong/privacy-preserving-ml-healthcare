@@ -20,7 +20,7 @@ import json
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import joblib
 
@@ -137,6 +137,7 @@ class ModelRegistry:
             model = joblib.load(model_path)
         elif pt_path.exists():
             import torch
+
             from src.models.trainer import _MLPClassifierWrapper
 
             checkpoint = torch.load(pt_path, map_location="cpu", weights_only=False)

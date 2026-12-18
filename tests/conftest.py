@@ -7,8 +7,6 @@ can run without MIMIC-IV data or a real export step.
 from __future__ import annotations
 
 import json
-import shutil
-import tempfile
 from pathlib import Path
 
 import joblib
@@ -17,12 +15,10 @@ import pandas as pd
 import pytest
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
 
 from src.serving.app import create_app
 from src.serving.config import Settings
 from src.serving.preprocessing import ServingPreprocessor
-
 
 # --- Synthetic data constants ------------------------------------------------
 

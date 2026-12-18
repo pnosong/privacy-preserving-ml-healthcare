@@ -35,15 +35,13 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 # Ensure the project root is on sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import joblib
-import numpy as np
-import pandas as pd
 import yaml
 
 from src.core.types import AnonymisationLevel
@@ -215,7 +213,10 @@ def main() -> None:
     )
     parser.add_argument(
         "--models", nargs="+", default=None,
-        help=f"Model types (default: {DEFAULT_MODELS}). Available: xgboost, logistic_regression, random_forest, mlp",
+        help=(
+            f"Model types (default: {DEFAULT_MODELS}). "
+            "Available: xgboost, logistic_regression, random_forest, mlp"
+        ),
     )
     parser.add_argument(
         "--output-dir", type=str, default=str(ARTIFACTS_DIR),
@@ -240,7 +241,10 @@ def main() -> None:
     model_configs = load_model_configs()
 
     total = len(targets) * len(levels) * len(models)
-    logger.info(f"Exporting {total} artifacts: {len(targets)} targets x {len(levels)} levels x {len(models)} models")
+    logger.info(
+        f"Exporting {total} artifacts: {len(targets)} targets x "
+        f"{len(levels)} levels x {len(models)} models"
+    )
     logger.info(f"Output directory: {output_dir}")
 
     done = 0

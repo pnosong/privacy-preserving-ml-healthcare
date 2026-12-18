@@ -11,7 +11,6 @@ import time
 from dataclasses import dataclass
 from typing import Any, Dict
 
-import numpy as np
 import pandas as pd
 
 from src.serving.model_registry import LoadedModel

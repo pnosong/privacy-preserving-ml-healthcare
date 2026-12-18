@@ -21,3 +21,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# scripts add the project root to sys.path before importing src
+"scripts/*.py" = ["E402"]
